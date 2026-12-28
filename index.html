@@ -27,19 +27,31 @@
       font-size: 1em;
     }
 
-    .profile-pic {
+    /* flex-grow values are the image aspect ratios, so both render at equal height */
+    .image-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .image-row img {
       display: block;
-      margin-top: 40px;
-      margin-bottom: 40px;
-      float: right;        
-      margin-right: 20px;
-      max-width: 800px; 
-      height: auto;
-      border-radius: 0;
+      width: 100%;
+    }
+
+    .stream-item {
+      flex: 1.778 1 0;
+      min-width: 0;
+    }
+
+    .portrait-item {
+      flex: 1.509 1 0;
+      min-width: 0;
     }
 
     .eulogy-link {
-      margin-top: 3em;
+      margin-top: 1em;
     }
       /* Mobile scaling */
 @media (max-width: 768px) {
@@ -47,10 +59,15 @@
       margin: 10px;  /* less margin on mobile */
     }
     
-    .profile-pic {
-      float: none;        /* remove float */
-      margin: 20px auto;  /* center it */
-      max-width: 100%;    /* let it be full width on mobile  */
+    .image-row {
+      flex-direction: column;  /* stack images */
+      align-items: stretch;
+      margin: 20px 0;
+    }
+
+    .stream-item,
+    .portrait-item {
+      flex: none;
     }
     
     h1 {
@@ -103,9 +120,15 @@
     <em>Theory &amp; Psychology</em>.
   </p>
 
-    <img src="portrait_2026.jpg" alt="alexander porto" class="profile-pic">
-
-  <p class="eulogy-link"><a href="eulogy/eulogy_for_prudence.html" target="_blank" rel="noopener">Eulogy for Prudence</a></p>
+  <div class="image-row">
+    <div class="stream-item">
+      <img src="stream2.png" alt="simulation of agents calling to each other about the location of food, with a spectrogram of one call">
+    </div>
+    <div class="portrait-item">
+      <img src="portrait_2026.jpg" alt="alexander porto">
+      <p class="eulogy-link"><a href="eulogy/eulogy_for_prudence.html" target="_blank" rel="noopener">Eulogy for Prudence</a></p>
+    </div>
+  </div>
 
 </body>
 </html>
